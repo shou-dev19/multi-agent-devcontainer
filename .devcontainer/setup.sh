@@ -9,13 +9,18 @@ echo "Starting Dev Container setup..."
 # root 所有になることがあるため、ここで node に変更します
 # ---------------------------------------------------------
 echo "Fixing volume permissions..."
-sudo chown -R node:node /home/node/.gemini
-sudo chown -R node:node /home/node/.claude
-sudo chown -R node:node /home/node/.codex
-sudo mkdir -p /home/node/.config/gh
-sudo chown -R node:node /home/node/.config/gh
-sudo mkdir -p /home/node/.config/gcloud
-sudo chown -R node:node /home/node/.config/gcloud
+
+# 事前に必要なディレクトリを作成
+sudo mkdir -p /home/node/.config/gh \
+              /home/node/.config/gcloud \
+              /home/node/.cache/antigravity
+
+# マウント対象およびホームディレクトリ配下の所有権を node ユーザーに一元変更
+sudo chown -R node:node /home/node/.gemini \
+                        /home/node/.claude \
+                        /home/node/.codex \
+                        /home/node/.config \
+                        /home/node/.cache
 
 sudo apt-get update
 
