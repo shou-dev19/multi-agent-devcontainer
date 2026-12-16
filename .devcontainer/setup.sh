@@ -1,5 +1,6 @@
 #!/bin/bash
-set -ex
+# pipefail: curl のダウンロード失敗を見逃さずに停止する
+set -exo pipefail
 
 echo "Starting Dev Container setup..."
 
@@ -12,7 +13,6 @@ echo "Fixing volume permissions..."
 
 # 事前に必要なディレクトリを作成
 sudo mkdir -p /home/node/.config/gh \
-              /home/node/.config/gcloud \
               /home/node/.cache/antigravity
 
 # マウント対象およびホームディレクトリ配下の所有権を node ユーザーに一元変更
@@ -21,8 +21,6 @@ sudo chown -R node:node /home/node/.gemini \
                         /home/node/.codex \
                         /home/node/.config \
                         /home/node/.cache
-
-sudo apt-get update
 
 # ---------------------------------------------------------
 # 2. Git config
@@ -49,26 +47,29 @@ fi
 # 3. CLI ツールのインストール
 # ---------------------------------------------------------
 echo "Installing Antigravity CLI..."
+# インストール済みの場合は、インストーラー側でスキップされます
 curl -fsSL https://antigravity.google/cli/install.sh | bash
+
+# 別名 (~/.bashrc) はセットアップ完了前に開いたターミナルへ反映されないため、
+# PATH 上のコマンドとして配置する
+sudo tee /usr/local/bin/agyyolo > /dev/null <<'EOS'
+#!/bin/sh
+exec "$HOME/.local/bin/agy" --dangerously-skip-permissions "$@"
+EOS
+sudo chmod 755 /usr/local/bin/agyyolo
 
 echo "Installing Claude CLI..."
 if command -v claude &> /dev/null; then
-    echo "Claude CLI already installed, skipping to preserve auth."
+    echo "Claude CLI already installed, skipping."
 else
     curl -fsSL https://claude.ai/install.sh | bash
 fi
 
 echo "Installing Codex CLI..."
 if command -v codex &> /dev/null; then
-    echo "Codex CLI already installed, skipping to preserve auth."
+    echo "Codex CLI already installed, skipping."
 else
     curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
 fi
-
-# ---------------------------------------------------------
-# 4. シェルエイリアスの設定
-# ---------------------------------------------------------
-echo "alias agyyolo='agy --dangerously-skip-permissions'" >> /home/node/.bashrc
-source ~/.bashrc
 
 echo "Dev Container setup complete!"

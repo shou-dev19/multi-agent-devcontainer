@@ -1,16 +1,15 @@
 # AI Agent Workspace
 
-Claude Code、Gemini CLI、Codex CLI、Antigravity CLI を同じ Dev Container で利用するための開発環境です。VS Code または Cursor でコンテナを起動すれば、各 CLI をすぐに使い始められます。
+Claude Code、Codex CLI、Antigravity CLI を同じ Dev Container で利用するための開発環境です。VS Code または Cursor でコンテナを起動すれば、各 CLI をすぐに使い始められます。
 
 ## 含まれる主なツール
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
-- [Gemini CLI](https://github.com/google-gemini/gemini-cli)
-- [Codex CLI](https://developers.openai.com/codex/cli/)
-- Antigravity CLI（`agy`）
-- Git、GitHub CLI（`gh`）、Docker CLI
+- [Claude Code](https://code.claude.com/docs/en/overview)
+- [Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
+- [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli)（`agy`）
+- Git、GitHub CLI（`gh`）
 
-コンテナは Node.js 20（Debian Bookworm）をベースにしています。
+コンテナは Node.js 24（Debian Trixie）をベースにしています。
 
 ## 使い方
 
@@ -20,7 +19,6 @@ Claude Code、Gemini CLI、Codex CLI、Antigravity CLI を同じ Dev Container �
 
 ```bash
 claude
-gemini
 codex
 agy
 ```
@@ -32,10 +30,9 @@ agy
 以下の設定ディレクトリは Docker の名前付きボリュームにマウントされるため、コンテナをリビルドしても認証情報や設定が保持されます。
 
 - Claude Code: `/home/node/.claude`
-- Gemini CLI: `/home/node/.gemini`
+- Antigravity CLI: `/home/node/.gemini`
 - Codex CLI: `/home/node/.codex`
 - GitHub CLI: `/home/node/.config/gh`
-- Google Cloud CLI: `/home/node/.config/gcloud`
 
 認証をやり直したい場合は、対応する Docker ボリュームを削除してください。
 
