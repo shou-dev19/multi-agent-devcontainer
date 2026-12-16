@@ -53,5 +53,8 @@
   "remoteUser": "node",
   // コンテナ作成後に実行されるコマンド
   // ここでClaude Code、Antigravity CLI、Codex CLIをインストールします
-  "postCreateCommand": "bash .devcontainer/setup.sh"
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  // コンテナの起動のたび（作成・Rebuild の直後は postCreateCommand の後）に実行される
+  // Claude Code と Antigravity CLI のリモート接続を tmux で立ち上げます
+  "postStartCommand": "bash .devcontainer/remote-services.sh"
 }

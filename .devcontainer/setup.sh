@@ -72,4 +72,13 @@ else
     curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
 fi
 
+# リモート接続（remote-services.sh）を常駐させるために使う
+echo "Installing tmux..."
+if command -v tmux &> /dev/null; then
+    echo "tmux already installed, skipping."
+else
+    sudo apt-get update
+    sudo apt-get install -y --no-install-recommends tmux
+fi
+
 echo "Dev Container setup complete!"
